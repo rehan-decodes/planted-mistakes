@@ -58,7 +58,7 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 const MONTH = MONTHS.join('|');
 const DAY = DAYS.join('|');
 
-type Rule = 'plural' | 'amount' | 'time' | 'often' | 'contents' | null;
+type Rule = 'plural' | 'amount' | 'time' | 'often' | 'contents' | 'period' | 'trend' | null;
 const PAIRS: ReadonlyArray<readonly [string, string, Rule]> = [
   ['before', 'after', 'time'],
   ['include', 'exclude', 'contents'],
@@ -66,14 +66,14 @@ const PAIRS: ReadonlyArray<readonly [string, string, Rule]> = [
   ['included', 'excluded', null],
   ['including', 'excluding', 'contents'],
   ['increase', 'decrease', null],
-  ['increases', 'decreases', null],
-  ['increased', 'decreased', null],
+  ['increases', 'decreases', 'trend'],
+  ['increased', 'decreased', 'trend'],
   ['minimum', 'maximum', null],
   ['at least', 'at most', 'amount'],
   ['more than', 'less than', 'amount'],
   ['refundable', 'non-refundable', null],
   ['buyer', 'seller', null],
-  ['monthly', 'yearly', null],
+  ['monthly', 'yearly', 'period'],
   ['always', 'never', 'often'],
   ['all', 'some', 'plural'],
 ];
@@ -251,8 +251,11 @@ function numberCandidate(text: string, m: RegExpExecArray): Omit<Candidate, 'sta
   const link = '(?:to|and|or|of|out of|-|–)';
   const low = re(`(\\d[\\d,.]*)%?(?:\\s*\\p{L}+)?\\s+${link}\\s+[$£€]?$`, 'u').exec(before)?.[1];
   const high = re(`^\\s+${link}\\s+[$£€]?(\\d[\\d,.]*)`, 'u').exec(after)?.[1];
+  // In a range or after "under", a far-off number stands out: "from 7 to 70".
+  const close = low || high || /(?:^|\s)(?:under|over|aged?)\s+$/i.test(before);
   const fits = (s: string) => {
     const n = value(s);
+    if (close && (n > old * 2 || n < old / 2)) return false;
     if (n === 0 || others.includes(n)) return false;
     if (n === 1 && !money && !percent) return false;
     if (percent && old <= 100 && n > 100) return false;
@@ -291,8 +294,8 @@ const ODD_VERB = /^(?:hesitate|worry|forget|mind|know|think|yet|just|only|also|a
 // "can we", "will the": a question, or a noun such as "the will".
 const SUBJECT = /^\s+(?:I|you|we|they|he|she|it|the|this|that|there|your|our|my|a|an)(?!\p{L})/u;
 const NOUN_BEFORE = /(?:^|[^\p{L}])(?:the|a|an|this|his|her|their|my|our|your|own|free|good|at)\s+$/iu;
-const LIMIT_AFTER = /(?:^|[^\p{L}])(?:at least|at most|up to|only|no more than)(?!\p{L})/iu;
-const VAGUE_BEFORE = /(?:^|[^\p{L}])(?:someone|somebody|something|some|nobody|nothing|no one)(?!\p{L})/iu;
+const LIMIT_AFTER = /(?:^|[^\p{L}])(?:at least|at most|up to|only|no more than|at all times)(?!\p{L})/iu;
+const VAGUE_BEFORE = /(?:^|[^\p{L}])(?:all|every|each|everyone|someone|somebody|something|some|nobody|nothing|no one)(?!\p{L})/iu;
 const AFTER_MODAL = /^\s+(?:only|also|never|not|still|always|have|either|both|now)(?!\p{L})/iu;
 
 function thirdPerson(verb: string): string {
@@ -389,6 +392,10 @@ function ruleAllows(rule: Rule, from: string, { before, after }: Context): boole
         /(?:^\s*|(?:^|[^\p{L}])(?:is|are|be|will|must|should|can|may)\s+)$/iu.test(before) &&
         !/(?:^|[^\p{L}])(?:any|anything|ever|again|before|mind)(?!\p{L})/iu.test(after)
       );
+    case 'trend':
+      return !/^\s+from\s+[$£€]?\d/.test(after); // the two numbers would contradict it
+    case 'period':
+      return !re(`\\s(?:in|on)\\s+(?:\\d+\\s+)?(?:${MONTH})`, 'u').test(after); // "the monthly review is in May"
     case 'contents':
       return !/^\s+\d/.test(after); // "excludes 6 pages" sounds odd
     case 'plural': {

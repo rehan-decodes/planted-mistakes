@@ -146,6 +146,16 @@ describe('awkward changes', () => {
     expect(kinds('Lock it at all times.').size).toBe(0);
     expect(kinds('The desk never closes.').size).toBe(0);
     expect(kinds('The price includes 6 pages.')).not.toContain('meaning');
+    expect(kinds('Visits increased from 12,400 to 15,100.')).not.toContain('meaning');
+    expect(kinds('All windows must be closed.')).not.toContain('not');
+    expect(kinds('Laptops should be locked at all times.').size).toBe(0);
+    expect(kinds('The yearly review is in May.')).not.toContain('meaning');
+    for (const t of outcomes('Breakfast is served from 7 to 10.')) {
+      const [a, b] = numbersIn(t);
+      expect(b! / a!, t).toBeLessThan(5);
+      expect(b!, t).toBeLessThanOrEqual(20);
+    }
+    for (const t of outcomes('Children under 12 stay for free.')) expect(numbersIn(t)[0], t).toBeLessThanOrEqual(24);
     expect(outcomes('Never share the code.')).toEqual(new Set(['Always share the code.']));
   });
   it('keeps a capital letter', () => {
