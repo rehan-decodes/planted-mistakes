@@ -1,0 +1,24 @@
+name: Unfair change or bug
+description: A change gave itself away, made no sense, or something broke
+body:
+  - type: markdown
+    attributes:
+      value: Please use invented text. Never paste real client or company data here, because issues are public.
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence before and after the change
+      placeholder: |
+        Before: The desk never closes.
+        After: The desk always closes.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: What was wrong with it, or the steps to repeat the bug
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Android
