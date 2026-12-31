@@ -74,4 +74,4 @@ The fonts are Inter and Bricolage Grotesque, both under the SIL Open Font Licens
 
 ## License
 
-MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). The method behind it is on [the project page](https://rehanurrashid.com/open-source/ai-output-check-drill/), and it's the "Prove" step of the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
+MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). The method behind it is on [the project page](https://rehanurrashid.com/ai-output-check-drill/), and it's the "Prove" step of the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).

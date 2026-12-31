@@ -40,8 +40,8 @@ test('one file: no other file, no storage, no download, no AI, no link that is n
     'https://github.com/rehan-decodes/planted-mistakes',
     'https://github.com/rehan-decodes/planted-mistakes/issues/new?template=unfair-change.yml',
     'https://rehanurrashid.com',
+    'https://rehanurrashid.com/ai-output-check-drill/',
     'https://rehanurrashid.com/ai-playbook-for-small-business/',
-    'https://rehanurrashid.com/open-source/ai-output-check-drill/',
   ]);
   expect(html).not.toMatch(/[\u2014]/);
 });
