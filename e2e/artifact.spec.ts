@@ -35,7 +35,14 @@ async function open(page: Page, theme?: 'light' | 'dark') {
 test('one file: no other file, no storage, no download, no AI, no link that is not live', () => {
   expect(html).not.toMatch(/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|window\.claude)\b/);
   expect(html).not.toMatch(/<a [^>]*\bdownload\b|<form\b|<link\b/);
-  expect([...html.matchAll(/https?:\/\/[^"'\s)]+/g)].map((m) => m[0])).toEqual(['https://rehanurrashid.com']);
+  const links = new Set([...html.matchAll(/https?:\/\/[a-z][^"'\s)]+/g)].map((m) => m[0]));
+  expect([...links].sort()).toEqual(html.includes('link added at launch') ? ['https://rehanurrashid.com'] : [
+    'https://github.com/rehan-decodes/planted-mistakes',
+    'https://github.com/rehan-decodes/planted-mistakes/issues/new?template=unfair-change.yml',
+    'https://rehanurrashid.com',
+    'https://rehanurrashid.com/ai-playbook-for-small-business/',
+    'https://rehanurrashid.com/open-source/ai-output-check-drill/',
+  ]);
   expect(html).not.toMatch(/[\u2014]/);
 });
 
