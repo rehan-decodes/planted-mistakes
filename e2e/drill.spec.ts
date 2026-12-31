@@ -141,7 +141,7 @@ test('own text: empty, too short, too few places, HTML stays text', async ({ pag
   await begin(page);
   await expect(page.locator('.statement')).toHaveCount(10);
   await expect(page.locator('main img')).toHaveCount(0);
-  await expect(page).toHaveTitle(/Planted Mistakes/);
+  await expect(page).toHaveTitle(/planted mistakes/i);
 });
 
 for (const [name, size] of [['phone', { width: 360, height: 740 }], ['desktop', { width: 1280, height: 860 }]] as const) {

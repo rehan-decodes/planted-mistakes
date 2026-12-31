@@ -18,3 +18,5 @@ To fix a rule:
 3. Run `npm run sample` and read the 60 sentences it prints. A fix for one sentence can spoil others, and no test will notice that.
 
 The answer key must always rebuild the original text exactly. A change that breaks this won't be merged.
+
+`npm run artifact` puts the whole tool into one file, `dist-artifact/index.html`, for a Claude artifact. The browser tests run on that file too.

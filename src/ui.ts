@@ -4,6 +4,8 @@ import { SAMPLES } from './samples.ts';
 import { csvLine, duration, headline, KIND_NAME, outcome, score, summary, type Mark, type Outcome, type Result } from './score.ts';
 
 const PLAYBOOK = 'https://rehanurrashid.com/ai-playbook-for-small-business/';
+/** False only in the Claude artifact, until the page and the repo are public. */
+declare const __LINKS_LIVE__: boolean;
 const ISSUES = 'https://github.com/rehan-decodes/planted-mistakes/issues/new?template=unfair-change.yml';
 
 type Attrs = Record<string, string | number | boolean | ((e: Event) => void)>;
@@ -293,11 +295,16 @@ function resultScreen(items: readonly DrillItem[], marks: readonly Mark[], r: Re
     el(
       'p',
       { class: 'note' },
-      'This drill covers wrong details only. It cannot show whether you would spot an invented source or bad advice. ',
-      el('a', { href: PLAYBOOK, target: '_blank', rel: 'noopener' }, 'See how to prove AI work'),
-      '. Did a change look unfair? ',
-      el('a', { href: ISSUES, target: '_blank', rel: 'noopener' }, 'Tell me about it'),
-      '.',
+      'This drill covers wrong details only. It cannot show whether you would spot an invented source or bad advice.',
+      ...(__LINKS_LIVE__
+        ? [
+            ' ',
+            el('a', { href: PLAYBOOK, target: '_blank', rel: 'noopener' }, 'See how to prove AI work'),
+            '. Did a change look unfair? ',
+            el('a', { href: ISSUES, target: '_blank', rel: 'noopener' }, 'Tell me about it'),
+            '.',
+          ]
+        : []),
     ),
   );
 }

@@ -19,8 +19,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "vite build && playwright test",
+    "test:e2e": "vite build && npm run artifact && playwright test",
     "sample": "node scripts/read-changes.ts",
+    "artifact": "node scripts/artifact.ts",
     "media": "vite build && node scripts/media.ts"
   },
   "devDependencies": {

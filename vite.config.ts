@@ -12,6 +12,7 @@ const POLICY = [
 
 export default defineConfig({
   base: '/planted-mistakes/',
+  define: { __LINKS_LIVE__: 'true' },
   build: {
     target: 'es2023',
     assetsInlineLimit: 0,
